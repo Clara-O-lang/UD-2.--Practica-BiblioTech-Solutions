@@ -10,6 +10,7 @@ CREATE TABLE autors(
 CREATE TABLE llibres(
 	id INT PRIMARY KEY NOT NULL UNIQUE,
     titol VARCHAR(100),
+	estat VARCHAR(20) DEFAULT 'Disponible',
     ISBN INT NOT NULL UNIQUE,
     any_publicacio INT,
     id_autor INT NOT NULL,
@@ -114,5 +115,24 @@ FOR EACH ROW
 BEGIN
 	SIGNAL SQLSTATE '45000'
 	SET MESSAGE_TEXT = "No es pot eliminar l'historic de moviments";
+END //
+DELIMITER ;
+
+
+DELIMITER //
+CREATE TRIGGER comprovar_disponibilitat
+BEFORE INSERT ON detalls_prestec
+FOR EACH ROW
+BEGIN
+	DECLARE estat VARCHAR(100);
+    
+    SELECT l.estat INTO estat
+    FROM llibres l
+    WHERE NEW.id_llibre = l.id;
+	
+    IF estat = 'No disponible' THEN
+		SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'El llibre no esta disponible';
+	END IF;
 END //
 DELIMITER ;
