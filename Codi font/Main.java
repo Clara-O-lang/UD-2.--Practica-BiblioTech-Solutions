@@ -13,7 +13,7 @@ public class Main {
         int op = 0;
 
         System.out.println("Iniciant connexio:");
-        try (Connection conn = DriverManager.getConnection("jdbc:mysql://localhost:3306/biblioteca", "root", "KeepCalm21.")) {
+        try (Connection conn = DriverManager.getConnection("", "", "")) {
             System.out.println("[EXIT] Connexio establerta correctament!");
 
                 do{
